@@ -1,11 +1,18 @@
 import streamlit as st
 import firebase_admin
+import qrcode
+import openai
 from firebase_admin import credentials, auth
 from firebase_admin import firestore
 import json
+import os
 
-# Initialize Firebase Admin SDK (replace with your credentials file path)
-cred = credentials.Certificate("C:\\Users\\LENOVO\\Desktop\\Seryes-aiwriter\\seryes-aibookwriter-firebase-adminsdk-pk4ul-b8606a87da.json")
+# Initialize Firebase Admin SDK using environment variables
+firebase_cred_path = os.getenv("FIREBASE_CRED_PATH")
+if not firebase_cred_path:
+    raise ValueError("Environment variable FIREBASE_CRED_PATH is not set.")
+
+cred = credentials.Certificate(firebase_cred_path)
 firebase_admin.initialize_app(cred)
 
 # Streamlit App Title and Theme

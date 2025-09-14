@@ -1,0 +1,4 @@
+# Ignore sensitive files and unnecessary files
+seryes-aibookwriter-firebase-adminsdk-pk4ul-b8606a87da.json
+*.png
+*.env
